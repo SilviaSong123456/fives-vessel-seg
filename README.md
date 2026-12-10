@@ -298,7 +298,7 @@ python -m src.infer --image some_fundus.png --out mask.png \
     --ckpt outputs/checkpoints/unet_baseline/best.pt --overlay overlay.png
 ```
 
-权重文件不入库。从 Release 下载 `unet_baseline_weights.pt`（链接：_待上传后填写_，文件内含模型参数和配置）后可直接推理：
+权重文件不入库，统一放在 [Release v1.0](https://github.com/SilviaSong123456/fives-vessel-seg/releases/tag/v1.0)：下载其中的 zip，解压后得到 `unet_baseline_weights.pt`、`unet_cldice_weights.pt`、`fives_vessel.onnx`、`preprocess.json` 四个文件。`.pt` 权重内含模型参数和配置，可直接推理：
 
 ```bash
 python -m src.infer --image some_fundus.png --out mask.png --ckpt unet_baseline_weights.pt
@@ -398,7 +398,7 @@ ONNX 模型 236.7 MB。
 
 说明：README 主结果中 nnU-Net 的 0.908 是**单折（fold 0）、`checkpoint_best.pth`、开镜像 TTA**（`nnUNetv2_predict` 默认），输入为缩放到 1024 的图像。上表分别给出开 / 关 TTA 的结果，不同设置的数字不要混用。
 
-**启动**（模型文件 `fives_vessel.onnx` 和 `preprocess.json` 从 GitHub Release 下载，放到 `deploy/models/`）：
+**启动**（从 [Release v1.0](https://github.com/SilviaSong123456/fives-vessel-seg/releases/tag/v1.0) 下载 zip，把解压出的 `fives_vessel.onnx` 和 `preprocess.json` 放到 `deploy/models/`）：
 
 ```bash
 cd deploy
