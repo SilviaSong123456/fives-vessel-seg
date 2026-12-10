@@ -1,0 +1,13 @@
+# PyTorch (CUDA build) is NOT listed: use the one pre-installed on Colab, or install it from pytorch.org.
+# Version ranges below are what the code was written against; the exact versions of a real run are
+# frozen to results/env/pip_freeze.txt by scripts/run_all.sh (commit that file as the lock).
+monai>=1.4,<1.6
+nnunetv2>=2.5,<2.7
+numpy
+opencv-python
+scikit-image>=0.21
+scikit-learn
+scipy
+pandas
+matplotlib
+pyyaml

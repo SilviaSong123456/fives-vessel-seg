@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!infer.py
+!app.py
+!api.py
+!models/fives_vessel.onnx
+!models/preprocess.json

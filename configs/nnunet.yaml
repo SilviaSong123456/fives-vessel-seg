@@ -1,0 +1,15 @@
+# Baseline B: nnU-Net v2, default 2D configuration (planner decides patch/batch size, network depth, normalization).
+_base_: data.yaml
+exp_name: nnunet
+dataset_id: 501
+dataset_name: Dataset501_FIVES
+configuration: 2d
+# Training length. nnU-Net's default is 1000 epochs x 250 iterations, which does not fit a Colab session.
+# scripts/04_nnunet.sh installs nnUNetTrainer_FIVES_<N>ep (N = NNUNET_EPOCHS, default 50; checkpoint every 10 epochs).
+# 50 x 250 = 12,500 iterations, roughly the MONAI baseline budget (200 epochs x 67 iterations = 13,400).
+trainer: ${NNUNET_TRAINER:-nnUNetTrainer_FIVES_50ep}
+folds: [0]             # fold 0 = our fixed 540/60 split (splits_final.json). [0,1,2,3,4] + kfold: 5 for 5-fold.
+kfold: 1               # 1 -> use data/splits/fives_split.csv for fold 0; 5 -> stratified 5-fold over the 600 train images
+nnunet_raw: ${nnUNet_raw:-outputs/nnUNet_raw}
+nnunet_preprocessed: ${nnUNet_preprocessed:-outputs/nnUNet_preprocessed}
+nnunet_results: ${nnUNet_results:-outputs/nnUNet_results}

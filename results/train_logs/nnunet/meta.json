@@ -1,0 +1,25 @@
+{
+  "trainer": "nnUNetTrainer_FIVES_50ep",
+  "configuration": "2d",
+  "folds": {
+    "fold_0": {
+      "epochs_logged": 50,
+      "train_time_hours": 1.541,
+      "mean_epoch_time_s": 110.9,
+      "best_ema_pseudo_dice_val": 0.9395999908447266
+    }
+  },
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": "NVIDIA L4",
+    "torch": "2.14.1+cu130",
+    "monai": "1.5.2",
+    "nnunetv2": "?",
+    "numpy": "2.4.6",
+    "opencv-python": "4.14.0",
+    "scikit-image": "0.25.2",
+    "cuda": "13.0",
+    "cudnn": 92900
+  }
+}

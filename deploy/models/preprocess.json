@@ -1,0 +1,41 @@
+{
+  "patch_size": [
+    1024,
+    1024
+  ],
+  "input_size": 1024,
+  "channel_names": {
+    "0": "R",
+    "1": "G",
+    "2": "B"
+  },
+  "labels": {
+    "background": 0,
+    "vessel": 1
+  },
+  "vessel_channel": 1,
+  "normalization_schemes": [
+    "ZScoreNormalization",
+    "ZScoreNormalization",
+    "ZScoreNormalization"
+  ],
+  "use_mask_for_norm": [
+    false,
+    false,
+    false
+  ],
+  "tile_step_size": 0.5,
+  "mirror_axes": [
+    0,
+    1
+  ],
+  "threshold": 0.5,
+  "source": {
+    "model_dir": "/content/drive/MyDrive/fives-vessel-seg/outputs/nnUNet_results/Dataset501_FIVES/nnUNetTrainer_FIVES_50ep__nnUNetPlans__2d",
+    "fold": 0,
+    "checkpoint": "checkpoint_best.pth",
+    "torch": "2.14.1+cu130",
+    "onnx_opset": 17
+  },
+  "export_check_max_abs_logit_diff": 0.0007895231246948242
+}

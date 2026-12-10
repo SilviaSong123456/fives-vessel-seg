@@ -1,0 +1,14 @@
+# data and large artefacts are never committed
+data/raw/
+data/archive/
+data/processed/
+outputs/
+*.pt
+*.pth
+*.npz
+*.rar
+__pycache__/
+.ipynb_checkpoints/
+
+# exported model (GitHub Release)
+deploy/models/*.onnx

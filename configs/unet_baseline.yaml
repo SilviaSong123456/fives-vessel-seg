@@ -1,0 +1,48 @@
+# Baseline A: MONAI 2D U-Net, Dice + BCE, AdamW, cosine LR.
+_base_: data.yaml
+exp_name: unet_baseline
+
+input_mode: rgb        # rgb | green
+clahe: false           # CLAHE on LAB-L (rgb) or on the green channel (green)
+
+model:
+  channels: [32, 64, 128, 256, 512]
+  strides: [2, 2, 2, 2]
+  num_res_units: 2
+  dropout: 0.0
+
+train:
+  patch_size: 512      # random crops from the resized image
+  batch_size: 8
+  epochs: 200          # 1 epoch = one random crop per training image (540 / 8 = 67 iterations)
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  warmup_epochs: 5
+  min_lr_ratio: 0.01
+  grad_clip: 12.0
+  amp: true
+  num_workers: 2
+  val_every: 5
+  ckpt_every: 10       # epochs between resume checkpoints (last.pt)
+  deterministic: false # true = cudnn deterministic (slower)
+
+aug:
+  hflip: 0.5
+  vflip: 0.5
+  p_rotate: 0.5
+  rotate_deg: 30
+  p_color: 0.8
+  brightness: 0.1      # additive, fraction of 255
+  contrast: 0.2        # multiplicative, 1 +/- contrast
+
+loss:
+  dice_weight: 1.0
+  bce_weight: 1.0
+  cldice_weight: 0.0   # >0 enables soft-clDice (see unet_cldice.yaml)
+  cldice_iters: 10
+
+infer:
+  roi: 512
+  overlap: 0.25
+  sw_batch_size: 4
+  threshold: 0.5
