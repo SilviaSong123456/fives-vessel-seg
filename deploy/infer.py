@@ -158,12 +158,25 @@ class VesselSegmenter:
         return prob
 
     def predict(self, rgb: np.ndarray):
-        """RGB uint8 (H, W, 3) -> (mask uint8 {0,1} at H x W, prob float32 at H x W, seconds)."""
+        """RGB uint8 (H, W, 3) -> (mask uint8 {0,1} at H x W, prob float32 at H x W, seconds).
+
+        FIVES images are square. A non-square photo is zero-padded to a square first (black, like the area
+        outside the fundus) so that resizing to input_size x input_size keeps its aspect ratio; the padding is
+        cropped off again at the end. For square inputs this is a no-op.
+        """
         t0 = time.perf_counter()
         h, w = rgb.shape[:2]
-        prob = self.predict_prob_lowres(rgb)
-        if prob.shape != (h, w):
-            prob = cv2.resize(prob, (w, h), interpolation=cv2.INTER_LINEAR)
+        s = max(h, w)
+        top, left = (s - h) // 2, (s - w) // 2
+        if (h, w) != (s, s):
+            sq = np.zeros((s, s, 3), dtype=rgb.dtype)
+            sq[top:top + h, left:left + w] = rgb
+        else:
+            sq = rgb
+        prob = self.predict_prob_lowres(sq)
+        if prob.shape != (s, s):
+            prob = cv2.resize(prob, (s, s), interpolation=cv2.INTER_LINEAR)
+        prob = prob[top:top + h, left:left + w]
         mask = (prob >= self.threshold).astype(np.uint8)
         return mask, prob, time.perf_counter() - t0
 
