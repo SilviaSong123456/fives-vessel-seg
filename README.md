@@ -382,7 +382,7 @@ nnunet_onnx_notta vs nnunet_pt_notta：逐张 |ΔDice| 均值 1.78e-05，最大 
 | ONNX Runtime 1.32.0 | GPU, TTA x4 (sequential) | Tesla T4 | 0.601 | 0.634 | 30 |
 | ONNX Runtime 1.32.0 | GPU, TTA x4 (batched) | Tesla T4 | 0.665 | 0.700 | 30 |
 
-ONNX 模型 236.7 MB。
+ONNX 模型 236.7 MB；Docker 镜像（CPU）515 MB（`docker images` 的 CONTENT SIZE）/ 解压后占用磁盘 1.67 GB。
 <!-- AUTO:DEPLOY:END -->
 
 **解读**（数字见上表，测速在 Colab 的 Tesla T4 上进行）：
@@ -407,6 +407,8 @@ docker run --rm -p 7860:7860 fives-demo                     # Gradio：浏览器
 docker run --rm -p 8000:8000 fives-demo uvicorn api:app --host 0.0.0.0 --port 8000
 curl -F file=@fundus.png "http://localhost:8000/segment?tta=true" -o mask.png
 ```
+
+**Docker 实测**（Windows 笔记本，Docker Desktop 29.10.1，WSL 2 后端）：镜像构建成功，`docker run` 后在浏览器打开 Gradio 页面即可上传眼底图分割。镜像内检查 `importlib.util.find_spec('torch')` 和 `find_spec('nnunetv2')` 均为 `None`，确认推理服务完全不依赖 PyTorch / nnU-Net。笔记本 CPU 上对一张 2464×1632 的眼底照片（非 FIVES 图像）开 TTA 推理约 24 s。非正方形输入会先补黑边成正方形再缩放，避免变形。
 
 不用 Docker 时：`pip install -r deploy/requirements.txt && cd deploy && python app.py`。
 
