@@ -1,0 +1,36 @@
+{
+  "image": "1_A.png",
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "cpu_threads": 1,
+  "rows": [
+    {
+      "config": "PyTorch nnU-Net CUDA, no TTA",
+      "tta": false,
+      "runs": 30,
+      "median_s": 0.3186073335000401,
+      "p90_s": 0.32653749700002666
+    },
+    {
+      "config": "PyTorch nnU-Net CUDA, TTA x4",
+      "tta": true,
+      "runs": 30,
+      "median_s": 0.5170093904998794,
+      "p90_s": 0.5918777879998742
+    },
+    {
+      "config": "PyTorch nnU-Net CPU, no TTA",
+      "tta": false,
+      "runs": 5,
+      "median_s": 9.046510609000052,
+      "p90_s": 9.858451773600155
+    },
+    {
+      "config": "PyTorch nnU-Net CPU, TTA x4",
+      "tta": true,
+      "runs": 5,
+      "median_s": 37.77029141100002,
+      "p90_s": 38.365903184600214
+    }
+  ]
+}

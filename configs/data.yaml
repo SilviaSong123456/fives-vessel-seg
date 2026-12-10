@@ -1,0 +1,9 @@
+# Shared data settings. Paths may use ${ENV_VAR:-default}; relative paths are relative to the repo root.
+seed: 42
+raw_root: ${FIVES_RAW:-data/raw}              # folder the FIVES .rar was extracted into (searched recursively)
+split_csv: data/splits/fives_split.csv         # committed to git; reused if it already exists
+cache_root: ${FIVES_CACHE:-data/processed}     # resized copies are written to <cache_root>/<image_size>/
+image_size: 1024                               # working resolution (square). 512 for a quick first run.
+val_fraction: 0.1                              # stratified by disease category, taken from the official 600 train images
+output_dir: ${OUTPUT_DIR:-outputs}             # checkpoints + predictions (not committed)
+results_dir: results                           # CSVs, tables, figures (committed)

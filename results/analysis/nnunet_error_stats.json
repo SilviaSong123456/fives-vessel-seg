@@ -1,0 +1,96 @@
+{
+  "method": "nnunet",
+  "worst_cases": [
+    {
+      "case_id": "test_123_G",
+      "category": "Glaucoma",
+      "dice": 0.022692,
+      "cldice": 0.05035,
+      "sensitivity": 0.011514
+    },
+    {
+      "case_id": "test_122_G",
+      "category": "Glaucoma",
+      "dice": 0.208929,
+      "cldice": 0.261724,
+      "sensitivity": 0.123286
+    },
+    {
+      "case_id": "test_119_G",
+      "category": "Glaucoma",
+      "dice": 0.678999,
+      "cldice": 0.654615,
+      "sensitivity": 0.605581
+    },
+    {
+      "case_id": "test_136_G",
+      "category": "Glaucoma",
+      "dice": 0.6846,
+      "cldice": 0.707823,
+      "sensitivity": 0.562815
+    },
+    {
+      "case_id": "test_23_A",
+      "category": "AMD",
+      "dice": 0.709604,
+      "cldice": 0.712731,
+      "sensitivity": 0.726155
+    }
+  ],
+  "caliber_recall_all": [
+    {
+      "radius_bin": "r<2 (thin)",
+      "recall": 0.32098740953702787
+    },
+    {
+      "radius_bin": "2≤r<3",
+      "recall": 0.5716505743249348
+    },
+    {
+      "radius_bin": "3≤r<5",
+      "recall": 0.8911276748807699
+    },
+    {
+      "radius_bin": "r≥5 (thick)",
+      "recall": 0.974422233064232
+    }
+  ],
+  "mean_fp_rate_in_disc": 0.01669325963411769,
+  "mean_fp_rate_outside_disc": 0.007100148049618861,
+  "per_category": [
+    {
+      "category": "AMD",
+      "fp_disc_rate": 0.018234442322036307,
+      "fp_outside_rate": 0.007088660469751428,
+      "isolated_fp_count": 2.64,
+      "isolated_fp_area_px": 823.8
+    },
+    {
+      "category": "DR",
+      "fp_disc_rate": 0.017724202188327993,
+      "fp_outside_rate": 0.007431819126611873,
+      "isolated_fp_count": 4.18,
+      "isolated_fp_area_px": 2030.74
+    },
+    {
+      "category": "Glaucoma",
+      "fp_disc_rate": 0.017819907462584127,
+      "fp_outside_rate": 0.0061197135998799475,
+      "isolated_fp_count": 2.98,
+      "isolated_fp_area_px": 917.16
+    },
+    {
+      "category": "Normal",
+      "fp_disc_rate": 0.012994486563522343,
+      "fp_outside_rate": 0.007760399002232192,
+      "isolated_fp_count": 3.78,
+      "isolated_fp_area_px": 903.68
+    }
+  ],
+  "examples": {
+    "thin_vessel_miss": "test_5_A",
+    "optic_disc_fp": "test_23_A",
+    "isolated_fp": "test_57_D"
+  },
+  "notes": "Optic disc located heuristically (brightest blob); isolated FP = FP component >= 50px whose nearest true-vessel pixel is >= 10px away. Radius bins are in pixels at the original 2048x2048 resolution."
+}

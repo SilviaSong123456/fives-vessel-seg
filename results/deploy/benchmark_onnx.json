@@ -1,0 +1,57 @@
+{
+  "image": "1_A.png",
+  "image_size": [
+    2048,
+    2048
+  ],
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz (2 vCPU)",
+  "gpu": "Tesla T4",
+  "onnxruntime": "1.32.0",
+  "rows": [
+    {
+      "config": "ORT CPU, no TTA",
+      "provider": "CPUExecutionProvider",
+      "tta": false,
+      "batch_tta": true,
+      "runs": 5,
+      "median_s": 5.793123927000124,
+      "p90_s": 6.633859308999945
+    },
+    {
+      "config": "ORT CPU, TTA x4 (batched)",
+      "provider": "CPUExecutionProvider",
+      "tta": true,
+      "batch_tta": true,
+      "runs": 5,
+      "median_s": 23.624121907000244,
+      "p90_s": 24.270132449599895
+    },
+    {
+      "config": "ORT GPU, no TTA",
+      "provider": "CUDAExecutionProvider",
+      "tta": false,
+      "batch_tta": true,
+      "runs": 30,
+      "median_s": 0.19714961099998618,
+      "p90_s": 0.20474839450021137
+    },
+    {
+      "config": "ORT GPU, TTA x4 (sequential)",
+      "provider": "CUDAExecutionProvider",
+      "tta": true,
+      "batch_tta": false,
+      "runs": 30,
+      "median_s": 0.6005731645000196,
+      "p90_s": 0.6343633498000599
+    },
+    {
+      "config": "ORT GPU, TTA x4 (batched)",
+      "provider": "CUDAExecutionProvider",
+      "tta": true,
+      "batch_tta": true,
+      "runs": 30,
+      "median_s": 0.6645828309999615,
+      "p90_s": 0.7001005729998269
+    }
+  ]
+}

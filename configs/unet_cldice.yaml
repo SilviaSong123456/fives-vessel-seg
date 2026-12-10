@@ -1,0 +1,6 @@
+# Ablation: identical to the baseline except that a soft-clDice term is added to Dice + BCE.
+_base_: unet_baseline.yaml
+exp_name: unet_cldice
+loss:
+  cldice_weight: 0.5
+  cldice_iters: 10

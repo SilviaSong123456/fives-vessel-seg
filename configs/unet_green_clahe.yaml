@@ -1,0 +1,5 @@
+# Optional preprocessing variant: green channel + CLAHE (not part of the main ablation).
+_base_: unet_baseline.yaml
+exp_name: unet_green_clahe
+input_mode: green
+clahe: true

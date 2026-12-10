@@ -1,0 +1,9 @@
+# Deployment environment: no torch, no nnunetv2.
+numpy
+scipy
+opencv-python-headless
+onnxruntime            # GPU: replace with  onnxruntime-gpu[cuda,cudnn]  (never install both)
+gradio
+fastapi
+uvicorn
+python-multipart       # FastAPI file uploads

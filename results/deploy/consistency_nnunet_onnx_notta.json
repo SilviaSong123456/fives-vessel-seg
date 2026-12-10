@@ -1,0 +1,13 @@
+{
+  "method": "nnunet_onnx_notta",
+  "tta": false,
+  "provider": "CUDAExecutionProvider",
+  "n_cases": 200,
+  "pixel_agreement_mean": 0.9999832344055176,
+  "pixel_agreement_min": 0.9999237060546875,
+  "disagreeing_px_per_image_mean": 17.58,
+  "disagreeing_px_as_fraction_of_vessel_px": 0.00023353061223676497,
+  "max_abs_prob_diff_max": 0.11715015769004822,
+  "mean_abs_prob_diff_mean": 1.7320427322147225e-05,
+  "note": "compared at the 1024x1024 network resolution; official = nnUNetv2_predict (PyTorch, fp16 autocast on GPU)"
+}

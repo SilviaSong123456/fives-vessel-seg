@@ -1,0 +1,122 @@
+{
+  "configuration": "2d",
+  "patch_size": [
+    1024,
+    1024
+  ],
+  "batch_size": 3,
+  "median_image_size_in_voxels": [
+    1024.0,
+    1024.0
+  ],
+  "spacing": [
+    1.0,
+    1.0
+  ],
+  "normalization_schemes": [
+    "ZScoreNormalization",
+    "ZScoreNormalization",
+    "ZScoreNormalization"
+  ],
+  "network_class": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+  "n_stages": 9,
+  "features_per_stage": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "strides": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "kernel_sizes": [
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "n_conv_per_stage": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "trainer": "nnUNetTrainer_FIVES_50ep"
+}

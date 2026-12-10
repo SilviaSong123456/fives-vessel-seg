@@ -1,0 +1,21 @@
+category,radius_bin,centerline_px,recall
+All,r<2 (thin),100870,0.3295
+All,2≤r<3,332042,0.5717
+All,3≤r<5,1170426,0.8881
+All,r≥5 (thick),2713724,0.9744
+Normal,r<2 (thin),20420,0.3593
+Normal,2≤r<3,91829,0.5174
+Normal,3≤r<5,368607,0.8950
+Normal,r≥5 (thick),796963,0.9800
+AMD,r<2 (thin),30337,0.2735
+AMD,2≤r<3,107618,0.5704
+AMD,3≤r<5,317458,0.9092
+AMD,r≥5 (thick),728818,0.9858
+DR,r<2 (thin),25364,0.3138
+DR,2≤r<3,63169,0.5950
+DR,3≤r<5,232306,0.8601
+DR,r≥5 (thick),630512,0.9702
+Glaucoma,r<2 (thin),24749,0.3897
+Glaucoma,2≤r<3,69426,0.6241
+Glaucoma,3≤r<5,252055,0.8774
+Glaucoma,r≥5 (thick),557431,0.9560
