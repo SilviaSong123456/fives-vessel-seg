@@ -408,7 +408,12 @@ docker run --rm -p 8000:8000 fives-demo uvicorn api:app --host 0.0.0.0 --port 80
 curl -F file=@fundus.png "http://localhost:8000/segment?tta=true" -o mask.png
 ```
 
-**Docker 实测**（Windows 笔记本，Docker Desktop 29.10.1，WSL 2 后端）：镜像构建成功，`docker run` 后在浏览器打开 Gradio 页面即可上传眼底图分割。镜像内检查 `importlib.util.find_spec('torch')` 和 `find_spec('nnunetv2')` 均为 `None`，确认推理服务完全不依赖 PyTorch / nnU-Net。笔记本 CPU 上对一张 2464×1632 的眼底照片（非 FIVES 图像）开 TTA 推理约 24 s。非正方形输入会先补黑边成正方形再缩放，避免变形。
+**Docker 实测**（Windows 笔记本，Docker Desktop 29.10.1，WSL 2 后端）：镜像构建成功，`docker run` 后在浏览器打开 Gradio 页面即可上传眼底图分割。镜像内检查 `importlib.util.find_spec('torch')` 和 `find_spec('nnunetv2')` 均为 `None`，确认推理服务完全不依赖 PyTorch / nnU-Net。笔记本 CPU 上对 FIVES 测试图 `test/Original/1_A.png`（2048×2048）开 TTA 推理 12.58 s（单次，页面显示）。非正方形输入会先补黑边成正方形再缩放，避免变形。
+
+Gradio 界面（Docker 容器内运行，输入为 FIVES 测试图 1_A）：
+
+![](results/figures/gradio_demo_1.png)
+![](results/figures/gradio_demo_2.png)
 
 不用 Docker 时：`pip install -r deploy/requirements.txt && cd deploy && python app.py`。
 
