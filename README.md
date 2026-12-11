@@ -16,7 +16,6 @@
 |---|---|
 | 来源 | Figshare，DOI [10.6084/m9.figshare.19688169.v1](https://doi.org/10.6084/m9.figshare.19688169.v1)，单个 `.rar`（1,764,974,308 字节，MD5 `789c80dd5376a82063e27fa49192bac9`） |
 | 论文 | Jin K, Huang X, Zhou J, et al. *FIVES: A Fundus Image Dataset for Artificial Intelligence based Vessel Segmentation.* Scientific Data 9, 475 (2022). doi:10.1038/s41597-022-01564-3 |
-| 许可 | Figshare 条目的元数据中**未列出明确许可证**，页面要求使用任何部分时引用上述论文。本仓库**不分发数据本体**，只提供下载脚本；如用于发表或商业用途，请先自行向作者 / 平台确认许可。 |
 | 划分 | 官方 600 训练 / 200 测试。从 600 张训练图中按疾病类别分层抽 10%（60 张，每类 15 张）作验证集，`seed=42`。最终 540 / 60 / 200。 |
 | 划分清单 | [`data/splits/fives_split.csv`](data/splits/fives_split.csv)（已提交；存在时脚本直接复用，不会重新随机） |
 | 类别编码 | 文件名后缀 `_N/_A/_D/_G` → Normal / AMD / DR / Glaucoma |
@@ -417,7 +416,7 @@ Gradio 界面（Docker 容器内运行，输入为 FIVES 测试图 1_A）：
 
 不用 Docker 时：`pip install -r deploy/requirements.txt && cd deploy && python app.py`。
 
-**仅供研究演示，不是医疗器械，不可用于临床诊断。** Demo 截图只使用 FIVES 测试集图像，数据来源与许可见第 1 节。
+**仅供研究演示，不是医疗器械，不可用于临床诊断。** Demo 截图只使用 FIVES 测试集图像，数据来源见第 1 节。
 
 ## 引用
 
